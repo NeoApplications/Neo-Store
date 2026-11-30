@@ -60,7 +60,7 @@
     <string name="sync_repositories">Synchroniser les dépôts</string>
     <string name="source_code">Code source</string>
     <string name="size">Taille</string>
-    <string name="skip">Ignorer</string>
+    <string name="skip">Passer</string>
     <string name="screenshots">Captures d\'écran</string>
     <string name="search">Chercher</string>
     <string name="select_mirror">Sélectionnez un miroir</string>
