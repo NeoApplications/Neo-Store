@@ -548,4 +548,10 @@
     <string name="permissions_identification_5">識別データへの権限を要求しません</string>
     <string name="weights_default">デフォルトの重み</string>
     <string name="weights_customized">カスタムの重み</string>
+    <string name="disabled_mirrors">無効化するミラー</string>
+    <plurals name="disabled_mirrors_FORMAT">
+        <item quantity="zero">No disabled mirrors.</item>
+        <item quantity="one">%d disabled mirror.</item>
+        <item quantity="other">無効化されたミラー：%d件。</item>
+    </plurals>
 </resources>
