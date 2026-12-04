@@ -123,6 +123,7 @@ fun AppPage(
     val statsTab = rememberSaveable { mutableIntStateOf(0) }
     val openDialog = remember { mutableStateOf(false) }
     val dialogKey: MutableState<DialogKey?> = remember { mutableStateOf(null) }
+    val pendingAction = remember { mutableStateOf<ActionState?>(null) }
     val pagerState = rememberPagerState(pageCount = { 2 })
     val currentPage by remember { derivedStateOf { pagerState.currentPage } }
     var screenshotPage by rememberSaveable { mutableIntStateOf(0) }
@@ -185,6 +186,9 @@ fun AppPage(
     }
 
     val onReleaseClick = { release: Release ->
+        // Release-list dialogs never carry a pending top-action;
+        // drop any leftover state from a previously dismissed dialog.
+        pendingAction.value = null
         val installedItem = appState.installed
         val incompatibilityCheck = when {
             release.incompatibilities.isNotEmpty()                               -> {
@@ -237,8 +241,6 @@ fun AppPage(
             }
         }
     }
-
-    val pendingAction = remember { mutableStateOf<ActionState?>(null) }
 
     LaunchedEffect(Unit) {
         viewModel.actionErrors.collect { error ->
@@ -658,18 +660,28 @@ fun AppPage(
                                     is DialogKey.Action -> {
                                         val action = pendingAction.value
 
-                                        if (action != null) {
-                                            if (Preferences[Preferences.Key.ActionLockDialog] != Preferences.ActionLock.None) {
-                                                neoActivity.launchLockPrompt {
+                                        // Dialogs from the release list (e.g. Download) carry
+                                        // their work in key.action(), dialogs from the top
+                                        // action flow carry it in pendingAction.
+                                        if (Preferences[Preferences.Key.ActionLockDialog] != Preferences.ActionLock.None) {
+                                            neoActivity.launchLockPrompt {
+                                                key.action()
+                                                if (action != null) {
                                                     viewModel.executeAction(action, context)
                                                 }
-                                            } else {
+                                                openDialog.value = false
+                                                dialogKey.value = null
+                                                pendingAction.value = null
+                                            }
+                                        } else {
+                                            key.action()
+                                            if (action != null) {
                                                 viewModel.executeAction(action, context)
                                             }
+                                            openDialog.value = false
+                                            dialogKey.value = null
+                                            pendingAction.value = null
                                         }
-                                        openDialog.value = false
-                                        dialogKey.value = null
-                                        pendingAction.value = null
                                     }
 
                                     else                -> {
