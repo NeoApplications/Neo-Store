@@ -186,8 +186,6 @@ fun AppPage(
     }
 
     val onReleaseClick = { release: Release ->
-        // Release-list dialogs never carry a pending top-action;
-        // drop any leftover state from a previously dismissed dialog.
         pendingAction.value = null
         val installedItem = appState.installed
         val incompatibilityCheck = when {
@@ -660,9 +658,6 @@ fun AppPage(
                                     is DialogKey.Action -> {
                                         val action = pendingAction.value
 
-                                        // Dialogs from the release list (e.g. Download) carry
-                                        // their work in key.action(), dialogs from the top
-                                        // action flow carry it in pendingAction.
                                         if (Preferences[Preferences.Key.ActionLockDialog] != Preferences.ActionLock.None) {
                                             neoActivity.launchLockPrompt {
                                                 key.action()
