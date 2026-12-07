@@ -40,7 +40,7 @@
     <string name="color_green">สีเขียว</string>
     <string name="black_theme">ธีมสีดำ</string>
     <string name="night_mode">โหมดมืด</string>
-    <string name="downloads_total_FORMAT">ยอดดาวน์โหลดทั้งหมด%s</string>
+    <string name="downloads_total_FORMAT">ยอดดาวน์โหลดทั้งหมด: %s</string>
     <string name="trusted_label">เชื่อถือได้</string>
     <string name="waiting_to_start_download">กำลังดาวน์โหลด…</string>
     <string name="update">อัปเดต</string>
@@ -155,4 +155,27 @@
     <string name="permission_calendar">ปฎิทิน</string>
     <string name="permission_sms">SMS/MMS</string>
     <string name="never">ไม่เคย</string>
+    <string name="project_website">โปรเจคเว็บไซต์</string>
+    <string name="action_open_code">ดูโค้ด</string>
+    <string name="action_open_website">เปิดเว็บไซต์</string>
+    <string name="action_start_sync">ซิงค์และเริ่ม!</string>
+    <string name="dynamic_colors">สีแบบไดนามิก</string>
+    <string name="dynamic_theme">ไดนามิก</string>
+    <string name="clear_search_history">ล้างประวัติการค้นหา</string>
+    <string name="main_page">หน้าหลัก</string>
+    <string name="select_all">เลือกทั้งหมด</string>
+    <string name="deselect_all">ยกเลิกการเลือกทั้งหมด</string>
+    <string name="edit">แก้ไข</string>
+    <string name="tools">เครื่องมือ</string>
+    <string name="downloads">ดาวน์โหลด</string>
+    <string name="ignore">ไม่สนใจ</string>
+    <string name="cancel_all">ยกเลิกทั้งหมด</string>
+    <string name="clear_text">ล้างข้อความ</string>
+    <string name="enabled">เปิดใช้งาน</string>
+    <string name="disabled">ปิดใช้งาน</string>
+    <string name="installed">ติดตั้งแล้ว</string>
+    <string name="app_installed">ติดตั้งแล้ว</string>
+    <string name="total_downloads">ยอดดาวน์โหลดทั้งหมด</string>
+    <string name="show_categories_bar">แสดงแถบหมวดหมู่</string>
+    <string name="min_android">ระบบปฏิบัติการ Android ขั้นต่ำ</string>
 </resources>
