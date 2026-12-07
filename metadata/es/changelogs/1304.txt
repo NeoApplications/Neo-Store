@@ -1,0 +1,6 @@
+Añadir: Ajuste de espejos desactivados para repositorios
+Corrección: Limitar avisos de descarga para mejorar el rendimiento (créditos @gilcu3)
+Corrección: Tirones en la búsqueda en algunos sistemas
+Actualización: Reactivar rotación de espejos de F-Droid por defecto con espejos desactivados
+Actualización: Gestión renovada de idiomas de apps (créditos @ray2c)
+y más en más de 20 commits y 30 traducciones
