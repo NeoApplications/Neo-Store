@@ -1,0 +1,7 @@
+Añadir: Estadísticas y gráficos de descargas de IzzyOnDroid en la página de la app
+Añadir: Apps más descargadas de IzzyOnDroid en Explorar
+Añadir: Barra de búsqueda para abrir la nueva página de búsqueda
+Corrección: Escaneo de códigos QR al añadir repositorios
+Corrección: Etiqueta de sugerida en versiones no compatibles
+Actualización: Segunda tanda de mejoras hacia Material 3 Expressive
+y mucho más en más de 50 commits y 20 traducciones

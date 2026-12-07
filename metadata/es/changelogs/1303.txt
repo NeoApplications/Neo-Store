@@ -1,0 +1,3 @@
+Corrección: Borrado de APK descargados externamente al eliminar
+Corrección: Retraso al actualizar las etiquetas de información de la app
+Corrección: Limpieza de la consulta de productos
