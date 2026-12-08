@@ -496,7 +496,7 @@
     <string name="from_FORMAT">da %s</string>
     <string name="keep_android_open">Difendi l\'apertura di Android</string>
     <string name="keep_android_open_notice">Le politiche di Google minacciano l\'esistenza di F-Droid e la natura aperta di Android. Non restare a guardare, aiutaci a proteggerli: https://keepandroidopen.org/</string>
-    <string name="trending_from_florid">Tendenze su Florid</string>
+    <string name="trending_from_florid">Di tendenza su Florid</string>
     <string name="disable_autoupdate_new_critical_permissions">Disabilita aggiornamento automatico per le nuove autorizzazioni critiche</string>
     <string name="disable_autoupdate_new_critical_permissions_summary">Non aggiornare automaticamente un\'app se ha nuove autorizzazioni critiche.</string>
     <string name="disable_autoupdate_non_reproducible_builds">Disabilita aggiornamento automatico per aggiornamenti non riproducibili</string>
@@ -555,4 +555,10 @@
     <string name="permissions_identification_5">Non richiede alcuna autorizzazione per i dati identificativi</string>
     <string name="weights_default">Pesi predefiniti</string>
     <string name="weights_customized">Pesi personalizzati</string>
+    <string name="disabled_mirrors">Mirror disabilitati</string>
+    <plurals name="disabled_mirrors_FORMAT">
+        <item quantity="one">%d mirror disabilitato.</item>
+        <item quantity="many">%d mirror disabilitati.</item>
+        <item quantity="other">%d mirror disabilitati.</item>
+    </plurals>
 </resources>
