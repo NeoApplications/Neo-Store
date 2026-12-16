@@ -1,0 +1,6 @@
+Adicionar: Preferência de espelhos desativados para repositórios
+Correção: Limitar as atualizações de notificações durante o download para melhor desempenho (créditos a @gilcu3)
+Correção: Problema de "gagueira" na busca em alguns sistemas
+Atualização: Reative a rotação do espelho principal do F-Droid por padrão com os espelhos desativados selecionados
+Atualização: Reformulação no tratamento de idiomas do aplicativo (créditos a @ray2c)
+e muito mais em mais de 20 commits e 30 contribuições de tradução

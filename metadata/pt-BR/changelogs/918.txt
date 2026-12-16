@@ -1,7 +1,7 @@
-Adicionado: Suporte a URIs fdroidrepo
-Adicionado: Suporte a intents market://search
-Adicionado: Opção de compartilhamento para apps do IzzyOnDroid
-Adicionado: GitJournal e Revolt aos repositórios predefinidos
-Atualizado: Reformulação dos itens de versão
-Removido: Repositório predefinido Alefvanoon
-Para mais detalhes, consulte o changelog completo com todas as alterações disponíveis nesta versão atual
+Adicionar: Suporte para fdroidrepo(s) uri
+Adicionar: Suporte para market://search? intenções
+Adicionar: Opção de compartilhamento para aplicativos IzzyOnDroid
+Adicionar: GitJournal & Revolt ao predefinido-repos
+Atualização: Revamp ReleaseItems
+Remover: Alefvanoon preset-repo
+Para mais detalhes, verifique o changelog completo…

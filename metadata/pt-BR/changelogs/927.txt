@@ -1,8 +1,8 @@
-Adicionado: Repositórios KDE (Stable), C:Geo, Stack Wallet e Shelter do PeterCxy
-Adicionado: Opção para pasta de download externa
-Adicionado: Página de permissões
-Adicionado: Página de downloads (alternável) na aba Instalados
-Adicionado: Opção para ignorar notificações de vulnerabilidades
-Corrigido: Instalador em segundo plano (silencioso)
-Atualizado: Melhor configuração de valores nas preferências
-+ mais de 40 commits e 30 contribuições de tradução
+Adicione: KDE (Stable), C:Geo, Stack Wallet & PeterCxy's Shelter repos
+Adicionar: Opção para pasta de download externo
+Adicionar: Página de permissões
+Adicionar: Página de downloads (switch) para InstalledPage
+Adicionar: Opção para ignorar a notificação sobre vulnerabilidades de segurança
+Fix: Instalador de fundo (silent)
+Atualização: Melhore a definição de valor de diálogo de preferência
++ mais de 40 commits & 30 contribuições de tradução
