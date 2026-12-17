@@ -1,7 +1,7 @@
-Adicionado: Informações de estatísticas de download (chips e gráficos) do IzzyOnDroid na página do aplicativo
-Adicionado: Aplicativos mais baixados do IzzyOnDroid na página Explorar
-Adicionado: Barra de pesquisa como iniciador para a nova página de pesquisa
-Corrigido: Leitura de QR code para adicionar repositório
-Corrigido: Exibição de rótulo sugerido em versões incompatíveis
-Atualizado: Segunda leva de reformulações de layout e cores rumo ao Material 3 Expressive
-além de muito mais em mais de 50 commits e 20 contribuições de tradução
+Adição: Baixe estatísticas, informações, chips e gráficos do IzzyOnDroid na página do aplicativo
+Adicionar: Aplicativos mais baixados de IzzyOnDroid na página Explorar
+Adicionar: Barra de pesquisa como iniciador para a nova página de pesquisa
+Correção: Leitura de código QR para adicionar ao repositório
+Correção: Exibição de rótulo sugerido em versões inadequadas
+Atualização: Segundo lote de reformulações de layout e cores para o Material 3 Expressivo
+e muito mais em mais de 50 commits e 20 contribuições de tradução
