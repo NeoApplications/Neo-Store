@@ -375,7 +375,7 @@
     <string name="root_allow_downgrades">Permitir downgrade de aplicativos</string>
     <string name="root_allow_installing_old_apps">Permitir a instalação de aplicativos mais antigos</string>
     <string name="root_allow_downgrades_description">Permitir downgrade de aplicativos usando o instalador de raiz (aplica-se apenas a versões de aplicativos depuráveis). Melhor usado em combinação com \"Desabilitar verificação de versão de download\".</string>
-    <string name="root_allow_installing_old_apps_description">A partir do Android 14, não é mais possível instalar aplicativos direcionados a versões muito mais antigas do Android (Android 5.1 ou anterior). Essa opção permite que você substitua esse comportamento.</string>
+    <string name="root_allow_installing_old_apps_description">A partir do Android 14, não é possível instalar aplicativos direcionados a versões muito mais antigas do Android (Android 5.1 ou anterior). Essa opção permite que você substitua esse comportamento.</string>
     <string name="confirm_download_DESC_FORMAT">Tem certeza de que deseja baixar %s?</string>
     <string name="download_show_dialog">Mostrar diálogo de download</string>
     <string name="download_show_dialog_summary">Exibir um diálogo perguntando se você tem certeza de que deseja baixar um aplicativo (antes de iniciar o download).</string>
