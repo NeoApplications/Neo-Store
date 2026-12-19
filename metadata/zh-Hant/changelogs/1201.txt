@@ -1,0 +1,8 @@
+新增：儲存庫信任標記
+新增：儲存庫分享按鈕
+修復：應用程式缺少分類時分析失敗
+更新：預設對 F-Droid 及 IzzyOnDroid 開啟鏡像
+更新：優化同步失敗原因報告
+更新：恢復底部搜尋欄選項
+刪除儲存庫：C10udburst、NanoDroid、Anonymous Messenger、Revolt、2BR、J.A.K's、Umbrella
+加上更多在30次提交&10次翻譯貢獻在儲存庫
