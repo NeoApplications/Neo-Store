@@ -1,0 +1,3 @@
+Fix: Excluindo Apks baixados externamente na erase
+Corrigir: Atualização adiada de fichas de informações do aplicativo
+Corrigir: Limpe a consulta do produto

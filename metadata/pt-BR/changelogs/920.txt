@@ -1,5 +1,5 @@
-Adicionado: Ícone do app baseado no tema do sistema
-Adicionado: Preferência de tipo de instalador (incluindo modo Legacy para MIUI problemática)
-Corrigido: Navegação após abrir pela notificação de atualização
-Corrigido: Barra de download não refletindo o progresso real
-Mais algumas melhorias no changelog completo
+Adicionar: Ícone do aplicativo baseado no tema do sistema
+Adicionar: Tipo de instalador preferência (incluindo modo Legacy para MIUI burro)
+Fix: Navegação após o lançamento da notificação de atualizações
+Fix: Barra de download não refletindo o verdadeiro progresso
+Mais um par no changelog completo…

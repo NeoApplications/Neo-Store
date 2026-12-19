@@ -1,0 +1,8 @@
+Añadir: Etiqueta «De confianza» en los repositorios
+Añadir: Botón para compartir repositorios
+Corrección: Fallo al analizar apps sin categorías
+Actualización: Rotación de espejos por defecto en F-Droid e IzzyOnDroid
+Actualización: Mejor informe de errores de sincronización
+Actualización: Recuperar opción de barra de búsqueda inferior
+Repositorios eliminados: C10udburst, NanoDroid, Anonymous Messenger, Revolt, 2BR, J.A.K's, Umbrella
+y mucho más en más de 30 commits y 10 traducciones

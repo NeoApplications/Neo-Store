@@ -1,0 +1,7 @@
+Añadir: Aviso descartable sobre Keep Android Open
+Añadir: Indicación del repositorio desde el que instalas o actualizas
+Corrección: Notificaciones de descarga que quedaban fijas
+Actualización: Mover registros reproducibles de Codeberg a IoD
+Actualización: Rediseño de la página del repositorio
+Eliminar: Animación de categorías entre estados (evita cierres en algunas ROM)
+y mucho más en más de 20 commits y 10 traducciones

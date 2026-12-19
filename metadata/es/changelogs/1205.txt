@@ -1,0 +1,7 @@
+Añadir: Opción para desactivar el modo lista-detalle en pantallas anchas
+Añadir: Filtro de favoritos en la búsqueda
+Añadir: Enlace de traducción en la página de la app
+Corrección: Alternativa para iconos mal gestionados por el repositorio
+Actualización: Combinar apps actualizadas y descargas en curso en una barra flotante
+Actualización: Rediseño de las estadísticas de descarga
+y mucho más en más de 50 commits y 10 traducciones

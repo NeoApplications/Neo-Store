@@ -1,0 +1,6 @@
+Añadir: Ajuste para limitar el número de descargas simultáneas
+Corrección: Necesidad aleatoria de limpiar la caché tras actualizar la propia app
+Corrección: Fallo del instalador de Shizuku al actualizar apps
+Actualización: Ejecutar DownloadStatsWorker periódicamente en lugar de en cada sincronización
+Actualización: Mejora en las llamadas del ViewModel de repositorios
+y mucho más en más de 20 commits y 10 traducciones

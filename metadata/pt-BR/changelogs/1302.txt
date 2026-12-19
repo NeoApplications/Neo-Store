@@ -1,0 +1,2 @@
+Correção: Falha no funcionamento ao faltar o campo de liberação
+Correção: Exibição de atualizações instáveis mesmo com a configuração desativada

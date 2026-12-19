@@ -1,0 +1,2 @@
+Corrección: Cierre inesperado cuando falta el campo de versión
+Corrección: Mostrar actualizaciones inestables incluso con el ajuste desactivado

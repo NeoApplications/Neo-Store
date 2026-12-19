@@ -1,0 +1,3 @@
+Adicionar: Páginas de integração (permissões, personalização, repositórios) no primeiro lançamento
+Adicionar: Cartão de aviso quando não estiver configurado por padrão para lidar com links IoD/F-Droid
+e muito mais em mais de 10 commits e 20 contribuições de tradução

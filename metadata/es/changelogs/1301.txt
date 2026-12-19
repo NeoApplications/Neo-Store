@@ -1,0 +1,11 @@
+Añadir: Nuevo ajuste de temas
+Añadir: Sugerencias de historial de búsqueda
+Añadir: Lista de bloqueo de apps
+Corrección: Soporte a apps sin Shizuku que usan su backend
+Corrección: Filtros que no se aplicaban al combinarlos
+Actualización: Rediseño de indicadores de privacidad
+Actualización: Rediseño a Expressive
+Eliminar: Informes de Exodus (acceso API revocado)
+Eliminar: Soporte para index-v0
+Eliminar: Soporte para Android 7 y 7.1 (SDK 24 y 25)
+y más en más de 80 commits y 70 traducciones

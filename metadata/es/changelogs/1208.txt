@@ -1,0 +1,8 @@
+Añadir: Ajuste para no autoactualizar a compilaciones aún no reproducibles
+Añadir: Ajuste para no autoactualizar con nuevos permisos críticos
+Añadir: Indicadores de progreso en la búsqueda (créditos @SocratesDz)
+Añadir: Encabezados fijos en páginas principales
+Corrección: Caché del índice eliminada por el sistema
+Corrección: Evitar foco en la barra de búsqueda al volver
+Actualización: Rotar espejo si falla la descarga o sincronización
+y mucho más en más de 20 commits y 20 traducciones

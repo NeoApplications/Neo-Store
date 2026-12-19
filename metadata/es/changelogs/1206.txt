@@ -1,0 +1,3 @@
+Añadir: Insignia de VirusTotal en los detalles de la versión
+Corrección: Cierre inesperado cuando falta el valor de DownloadStats.changed
+y 8 traducciones más

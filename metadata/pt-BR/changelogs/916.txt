@@ -4,4 +4,4 @@ Adicionado: AlvoSDK exibido nos chips de informação
 Atualizado: Substituição de ícones Material por Phosphor
 Atualizado: Reformulação do layout da barra inferior, AppSheet e EditRepoSheet
 Corrigido: Exibição de ação secundária de atualização durante downloads
-Para mais detalhes, consulte o changelog completo com todas as mudanças
+Para mais detalhes, consulte o changelog completo com todas as mudanças…

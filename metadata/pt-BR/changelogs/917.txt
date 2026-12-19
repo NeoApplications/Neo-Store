@@ -4,4 +4,4 @@ Corrigido: Problemas de cores no tema dinâmico
 Atualizado: Novo visualizador de capturas com zoom e correções
 Atualizado: Diversos layouts
 Atualizado: Reformulação do sistema de temas
-Para mais detalhes, consulte o changelog completo
+Para mais detalhes, consulte o changelog completo…
