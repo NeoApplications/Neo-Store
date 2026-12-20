@@ -27,6 +27,9 @@ interface ReleaseTempDao : BaseDao<ReleaseTemp> {
     @Query("SELECT * FROM temporary_release")
     fun getAll(): Array<ReleaseTemp>
 
+    @Query("SELECT * FROM temporary_release LIMIT :limit OFFSET :offset")
+    suspend fun getBatch(limit: Int, offset: Int): List<ReleaseTemp>
+
     @Query("DELETE FROM temporary_release")
     suspend fun emptyTable()
 }

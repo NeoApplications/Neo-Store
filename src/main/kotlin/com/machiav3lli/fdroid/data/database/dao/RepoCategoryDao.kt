@@ -46,6 +46,9 @@ interface RepoCategoryTempDao : BaseDao<RepoCategoryTemp> {
     @Query("SELECT * FROM $TABLE_REPOCATEGORY_TEMP")
     fun getAll(): Array<RepoCategoryTemp>
 
+    @Query("SELECT * FROM $TABLE_REPOCATEGORY_TEMP LIMIT :limit OFFSET :offset")
+    suspend fun getBatch(limit: Int, offset: Int): List<RepoCategoryTemp>
+
     @Query("DELETE FROM $TABLE_REPOCATEGORY_TEMP")
     suspend fun emptyTable()
 }

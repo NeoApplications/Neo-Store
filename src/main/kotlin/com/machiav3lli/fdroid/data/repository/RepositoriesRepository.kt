@@ -6,6 +6,7 @@ import com.machiav3lli.fdroid.data.database.dao.ProductDao
 import com.machiav3lli.fdroid.data.database.dao.RepositoryDao
 import com.machiav3lli.fdroid.data.database.entity.AntiFeatureDetails
 import com.machiav3lli.fdroid.data.database.entity.EmbeddedProduct
+import com.machiav3lli.fdroid.data.database.entity.ProductListItem
 import com.machiav3lli.fdroid.data.database.entity.LatestSyncs
 import com.machiav3lli.fdroid.data.database.entity.Repository
 import com.machiav3lli.fdroid.data.entity.AntiFeature
@@ -33,7 +34,7 @@ class RepositoriesRepository(
 
     fun productsCount(repoId: Long): Flow<Long> = productsDao.countForRepositoryFlow(repoId)
 
-    fun getProducts(repoId: Long): Flow<List<EmbeddedProduct>> = productsDao.productsForRepositoryFlow(repoId)
+    fun getProducts(repoId: Long): Flow<List<ProductListItem>> = productsDao.productsListForRepositoryFlow(repoId)
 
     fun getRepoAntiFeatures(): Flow<List<AntiFeatureDetails>> =
         antiFeatureDao.getAllAntiFeatureDetailsFlow()

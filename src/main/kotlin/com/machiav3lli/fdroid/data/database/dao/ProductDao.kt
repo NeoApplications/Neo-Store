@@ -12,6 +12,14 @@ import com.machiav3lli.fdroid.FILTER_CATEGORY_ALL
 import com.machiav3lli.fdroid.ROW_ADDED
 import com.machiav3lli.fdroid.ROW_ANTIFEATURES
 import com.machiav3lli.fdroid.ROW_AUTHOR
+import com.machiav3lli.fdroid.ROW_AUTHOR_NAME
+import com.machiav3lli.fdroid.ROW_CATEGORIES
+import com.machiav3lli.fdroid.ROW_COMPATIBLE
+import com.machiav3lli.fdroid.ROW_DISPLAY_VERSION
+import com.machiav3lli.fdroid.ROW_ICON
+import com.machiav3lli.fdroid.ROW_METADATA_ICON
+import com.machiav3lli.fdroid.ROW_SELECTED_SIGNATURES
+import com.machiav3lli.fdroid.ROW_SUMMARY
 import com.machiav3lli.fdroid.ROW_ENABLED
 import com.machiav3lli.fdroid.ROW_FAVORITE
 import com.machiav3lli.fdroid.ROW_HAS_VULN
@@ -47,6 +55,7 @@ import com.machiav3lli.fdroid.data.database.entity.Installed
 import com.machiav3lli.fdroid.data.database.entity.Licenses
 import com.machiav3lli.fdroid.data.database.entity.Product
 import com.machiav3lli.fdroid.data.database.entity.ProductIconDetails
+import com.machiav3lli.fdroid.data.database.entity.ProductListItem
 import com.machiav3lli.fdroid.data.database.entity.ProductTemp
 import com.machiav3lli.fdroid.data.database.entity.Repository
 import com.machiav3lli.fdroid.data.entity.AntiFeature
@@ -56,6 +65,7 @@ import com.machiav3lli.fdroid.data.entity.Section
 import com.machiav3lli.fdroid.data.entity.UpdateCategory
 import com.machiav3lli.fdroid.utils.extension.android.Android
 import kotlinx.coroutines.flow.Flow
+import java.util.concurrent.TimeUnit
 
 @Dao
 interface ProductDao : BaseDao<Product> {
@@ -68,6 +78,13 @@ interface ProductDao : BaseDao<Product> {
     @Transaction
     @Query("SELECT * FROM $TABLE_PRODUCT WHERE repositoryId = :repoId ORDER BY label")
     fun productsForRepositoryFlow(repoId: Long): Flow<List<EmbeddedProduct>>
+
+    @Query(
+        """SELECT repositoryId, packageName, label, summary, icon, metadataIcon, authorName,
+        categories, added, displayVersion, versionCode, compatible, selectedSignatures, 0 AS matchRank
+        FROM $TABLE_PRODUCT WHERE repositoryId = :repoId ORDER BY label"""
+    )
+    fun productsListForRepositoryFlow(repoId: Long): Flow<List<ProductListItem>>
 
     @Query("SELECT EXISTS(SELECT 1 FROM $TABLE_PRODUCT WHERE packageName = :packageName)")
     suspend fun exists(packageName: String): Boolean
@@ -148,6 +165,40 @@ interface ProductDao : BaseDao<Product> {
     @RawQuery(observedEntities = [Product::class, Installed::class, Extras::class, Repository::class, Category::class])
     fun queryFlowList(query: SupportSQLiteQuery): Flow<List<EmbeddedProduct>>
 
+    @Transaction
+    @RawQuery(observedEntities = [Product::class, Installed::class, Extras::class, Repository::class, Category::class])
+    fun queryListFlowList(query: SupportSQLiteQuery): Flow<List<ProductListItem>>
+
+    fun queryListFlow(request: Request): Flow<List<ProductListItem>> = queryListFlowList(
+        buildProductQuery(
+            installed = request.installed,
+            updates = request.updates,
+            section = request.section,
+            filteredOutRepos = request.filteredOutRepos,
+            category = request.category,
+            filteredAntiFeatures = request.filteredAntiFeatures,
+            filteredLicenses = request.filteredLicenses,
+            blocklistedPackages = request.filteredPackages,
+            order = request.order,
+            ascending = request.ascending,
+            numberOfItems = request.numberOfItems,
+            updateCategory = request.updateCategory,
+            minTargetSdkVersion = request.minTargetSDK,
+            maxTargetSdkVersion = request.maxTargetSDK,
+            minMinSdkVersion = request.minMinSDK,
+            maxMinSdkVersion = request.maxMinSDK,
+            listProjection = true,
+            searchQuery = request.searchQuery,
+        )
+    )
+
+    @Query(
+        """SELECT repositoryId, packageName, label, summary, icon, metadataIcon, authorName,
+        categories, added, displayVersion, versionCode, compatible, selectedSignatures, 0 AS matchRank
+        FROM $TABLE_PRODUCT WHERE $ROW_AUTHOR_NAME LIKE '%' || :author || '%' """
+    )
+    fun getAuthorListFlow(author: String): Flow<List<ProductListItem>>
+
     fun queryFlowList(request: Request): Flow<List<EmbeddedProduct>> = queryFlowList(
         buildProductQuery(
             installed = request.installed,
@@ -181,6 +232,19 @@ interface ProductDao : BaseDao<Product> {
         )
     )
 
+    fun queryListFlowOfPackages(pkgs: Set<String>): Flow<List<ProductListItem>> = queryListFlowList(
+        buildProductQuery(
+            installed = false,
+            updates = false,
+            section = Section.All,
+            specificPackages = pkgs,
+            order = Order.LAST_UPDATE,
+            ascending = false,
+            numberOfItems = pkgs.size,
+            listProjection = true,
+        )
+    )
+
     fun buildProductQuery(
         installed: Boolean,
         updates: Boolean,
@@ -200,6 +264,8 @@ interface ProductDao : BaseDao<Product> {
         maxTargetSdkVersion: Int = 0,
         minMinSdkVersion: Int = 0,
         maxMinSdkVersion: Int = 0,
+        listProjection: Boolean = false,
+        searchQuery: String = "",
     ): SupportSQLiteQuery {
         val builder = QueryBuilder()
 
@@ -207,14 +273,49 @@ interface ProductDao : BaseDao<Product> {
             return SimpleSQLiteQuery("SELECT * FROM $TABLE_PRODUCT LIMIT 0")
         }
 
+        val searchPattern = searchQuery
+            .replace("\\", "\\\\")
+            .replace("%", "\\%")
+            .replace("_", "\\_")
+        val pattern = "%$searchPattern%"
+
         // Selection
-        builder += """
-        SELECT $TABLE_PRODUCT.*, 
-        $TABLE_REPOSITORY.$ROW_ENABLED AS repo_enabled,
-        $TABLE_EXTRAS.$ROW_FAVORITE AS is_favorite,
-        $TABLE_INSTALLED.$ROW_VERSION_CODE AS installed_version_code,
-        $TABLE_INSTALLED.$ROW_SIGNATURES AS installed_signature
-        """
+        if (listProjection) {
+            builder += """
+            SELECT $TABLE_PRODUCT.$ROW_REPOSITORY_ID,
+                   $TABLE_PRODUCT.$ROW_PACKAGE_NAME,
+                   $TABLE_PRODUCT.$ROW_LABEL,
+                   $TABLE_PRODUCT.$ROW_SUMMARY,
+                   $TABLE_PRODUCT.$ROW_ICON,
+                   $TABLE_PRODUCT.$ROW_METADATA_ICON,
+                   $TABLE_PRODUCT.$ROW_AUTHOR_NAME,
+                   $TABLE_PRODUCT.$ROW_CATEGORIES,
+                   $TABLE_PRODUCT.$ROW_ADDED,
+                   $TABLE_PRODUCT.$ROW_DISPLAY_VERSION,
+                   $TABLE_PRODUCT.$ROW_VERSION_CODE,
+                   $TABLE_PRODUCT.$ROW_COMPATIBLE,
+                   $TABLE_PRODUCT.$ROW_SELECTED_SIGNATURES,
+                   CASE WHEN ? = '' THEN 0 ELSE
+                       (CASE WHEN $TABLE_PRODUCT.$ROW_LABEL || ' ' || $TABLE_PRODUCT.$ROW_PACKAGE_NAME
+                           LIKE ? ESCAPE '\' THEN 7 ELSE 0 END
+                       + CASE WHEN $TABLE_PRODUCT.$ROW_UPDATED >= ? THEN 3 ELSE 0 END
+                       + CASE WHEN $TABLE_PRODUCT.$ROW_SUMMARY || ' ' || $TABLE_PRODUCT.$ROW_AUTHOR_NAME
+                           LIKE ? ESCAPE '\' THEN 1 ELSE 0 END)
+                   END AS matchRank
+            """.trimIndent()
+            builder.addArgument(searchQuery)
+            builder.addArgument(pattern)
+            builder.addArgument((System.currentTimeMillis() - TimeUnit.DAYS.toMillis(365)).toString())
+            builder.addArgument(pattern)
+        } else {
+            builder += """
+            SELECT $TABLE_PRODUCT.*,
+            $TABLE_REPOSITORY.$ROW_ENABLED AS repo_enabled,
+            $TABLE_EXTRAS.$ROW_FAVORITE AS is_favorite,
+            $TABLE_INSTALLED.$ROW_VERSION_CODE AS installed_version_code,
+            $TABLE_INSTALLED.$ROW_SIGNATURES AS installed_signature
+            """
+        }
 
         val hasValidUpdate = { columnAlias: String ->
             val RELEASE_ALIAS = "rel"
@@ -356,8 +457,19 @@ interface ProductDao : BaseDao<Product> {
         }
 
         if (author.isNotEmpty()) {
-            whereConditions.add("$TABLE_PRODUCT.$ROW_AUTHOR = ?")
+            whereConditions.add("$TABLE_PRODUCT.$ROW_AUTHOR_NAME LIKE '%' || ? || '%'")
             builder.addArgument(author)
+        }
+
+        if (listProjection && searchQuery.isNotEmpty()) {
+            whereConditions.add(
+                """($TABLE_PRODUCT.$ROW_LABEL LIKE ? ESCAPE '\'
+                    OR $TABLE_PRODUCT.$ROW_PACKAGE_NAME LIKE ? ESCAPE '\'
+                    OR $TABLE_PRODUCT.$ROW_AUTHOR_NAME LIKE ? ESCAPE '\'
+                    OR $TABLE_PRODUCT.$ROW_SUMMARY LIKE ? ESCAPE '\'
+                    OR $TABLE_PRODUCT.description LIKE ? ESCAPE '\')""".trimIndent()
+            )
+            repeat(5) { builder.addArgument(pattern) }
         }
 
         //// Groups
@@ -478,7 +590,11 @@ interface ProductDao : BaseDao<Product> {
             Order.DATE_ADDED  -> "$TABLE_PRODUCT.$ROW_ADDED ${if (ascending) "ASC" else "DESC"}"
             Order.LAST_UPDATE -> "$TABLE_PRODUCT.$ROW_UPDATED ${if (ascending) "ASC" else "DESC"}"
         }
-        builder += "ORDER BY $orderByClause, $TABLE_PRODUCT.$ROW_LABEL COLLATE LOCALIZED ASC"
+        if (listProjection && searchQuery.isNotEmpty()) {
+            builder += "ORDER BY matchRank DESC, $orderByClause, $TABLE_PRODUCT.$ROW_LABEL COLLATE LOCALIZED ASC"
+        } else {
+            builder += "ORDER BY $orderByClause, $TABLE_PRODUCT.$ROW_LABEL COLLATE LOCALIZED ASC"
+        }
 
         // Limit
         if (numberOfItems > 0) builder += "LIMIT $numberOfItems"
@@ -523,6 +639,9 @@ interface ProductDao : BaseDao<Product> {
 interface ProductTempDao : BaseDao<ProductTemp> {
     @Query("SELECT * FROM $TABLE_PRODUCT_TEMP")
     suspend fun getAll(): Array<ProductTemp>
+
+    @Query("SELECT * FROM $TABLE_PRODUCT_TEMP LIMIT :limit OFFSET :offset")
+    suspend fun getBatch(limit: Int, offset: Int): List<ProductTemp>
 
     @Query("DELETE FROM $TABLE_PRODUCT_TEMP")
     suspend fun emptyTable()

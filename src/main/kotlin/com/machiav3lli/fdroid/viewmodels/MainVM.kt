@@ -55,9 +55,8 @@ open class MainVM(
     private val updates = combine(
         productsRepo.getProducts(Request.Updates),
         installed,
-        extrasRepo.getAll(),
-    ) { prods, installed, _ ->
-        prods.map { it.toItem(installed[it.product.packageName]) }
+    ) { prods, installed ->
+        prods.map { it.toItem(installed[it.packageName]) }
     }
 
     private val activeDownloads = downloadedRepo.getAllFlow()

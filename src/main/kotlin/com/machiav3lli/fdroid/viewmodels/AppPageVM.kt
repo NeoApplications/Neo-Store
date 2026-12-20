@@ -241,9 +241,9 @@ class AppPageVM(
         },
     ) { pn, dev, prods ->
         if (dev.isNotEmpty()) prods
-            .filter { it.product.packageName != pn }
-            .groupBy { it.product.packageName }
-            .mapNotNull { it.value.maxByOrNull { embdProd -> embdProd.product.added }?.toItem() }
+            .filter { it.packageName != pn }
+            .groupBy { it.packageName }
+            .mapNotNull { it.value.maxByOrNull { item -> item.added }?.toItem() }
         else emptyList()
     }.distinctUntilChanged()
 

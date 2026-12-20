@@ -93,7 +93,18 @@ open class IndexProduct(
         this.whatsNew = whatsNew
     }
 
-    fun toV2(): Product = Product(
+    fun toV2(): Product {
+        val selected = releases
+            .filter { it.selected }
+            .distinctBy(Release::identifier)
+            .sortedByDescending { it.versionCode }
+        val displayRelease = selected.firstOrNull() ?: releases.firstOrNull()
+        val compatibleRelease = selected.firstOrNull { it.incompatibilities.isEmpty() }
+        val selectedSignatures = selected
+            .mapNotNull { it.signature.takeIf { sig -> sig.isNotEmpty() } }
+            .distinct()
+            .joinToString(",")
+        return Product(
         repositoryId = repositoryId,
         packageName = packageName,
         label = label,
@@ -117,7 +128,13 @@ open class IndexProduct(
         translation = translation,
         changelog = changelog,
         whatsNew = whatsNew,
+        displayVersion = displayRelease?.version.orEmpty(),
+        versionCode = compatibleRelease?.versionCode ?: 0L,
+        compatible = compatibleRelease != null,
+        selectedSignatures = selectedSignatures,
+        authorName = author.name,
     )
+    }
 
     fun refreshReleases(
         features: Set<String>,

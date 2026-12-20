@@ -13,13 +13,14 @@ import com.machiav3lli.fdroid.data.repository.ExtrasRepository
 import com.machiav3lli.fdroid.data.repository.InstalledRepository
 import com.machiav3lli.fdroid.data.repository.ProductsRepository
 import com.machiav3lli.fdroid.utils.extension.Quadruple
-import com.machiav3lli.fdroid.utils.extension.Quintuple
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -66,22 +67,20 @@ class ExploreVM(
         categories,
         source,
         installed,
-        extrasRepo.getAll(),
-    ) { sortFilter, categories, src, installed, extras ->
+    ) { sortFilter, categories, src, installed ->
         val request = when (src) {
             Source.AVAILABLE -> Request.EXPLORE
             Source.FAVORITES -> Request.Favorites
             else             -> Request.None
         }
 
-        Quintuple(
+        Quadruple(
             sortFilter,
             categories,
             request,
             installed,
-            extras,
         )
-    }.flatMapLatest { (sortFilter, cats, req, installed, _) ->
+    }.flatMapLatest { (sortFilter, cats, req, installed) ->
         productsRepo.getProducts(req).map { products ->
             Quadruple(sortFilter, installed, products, cats)
         }
@@ -89,10 +88,10 @@ class ExploreVM(
         CategoryProductsState(
             sortFilter = sortFilter,
             categories = categories,
-            items = products.map { it.toItem(installed[it.product.packageName]) },
+            items = products.map { it.toItem(installed[it.packageName]) },
             installedMap = installed,
         )
-    }.stateIn(
+    }.flowOn(Dispatchers.Default).stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
         initialValue = CategoryProductsState()
@@ -108,7 +107,7 @@ class ExploreVM(
 
             productsRepo.getSpecificProducts(tops.map { it.packageName }.toSet())
                 .map { products ->
-                    products.sortedBy { packageToIndex[it.product.packageName] ?: Int.MAX_VALUE }
+                    products.sortedBy { packageToIndex[it.packageName] ?: Int.MAX_VALUE }
                 }
         },
         installed,
@@ -116,10 +115,10 @@ class ExploreVM(
         TopProductsState(
             statsNotEmpty = statsNotEmpty,
             topAppType = topAppType,
-            items = topDownloaded.map { it.toItem(installed[it.product.packageName]) },
+            items = topDownloaded.map { it.toItem(installed[it.packageName]) },
             installedMap = installed,
         )
-    }.stateIn(
+    }.flowOn(Dispatchers.Default).stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
         initialValue = TopProductsState()

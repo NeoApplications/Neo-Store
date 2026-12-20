@@ -8,13 +8,20 @@ import androidx.room.Index
 import androidx.room.Relation
 import com.machiav3lli.fdroid.ROW_ADDED
 import com.machiav3lli.fdroid.ROW_AUTHOR
+import com.machiav3lli.fdroid.ROW_AUTHOR_NAME
+import com.machiav3lli.fdroid.ROW_CATEGORIES
+import com.machiav3lli.fdroid.ROW_COMPATIBLE
+import com.machiav3lli.fdroid.ROW_DISPLAY_VERSION
 import com.machiav3lli.fdroid.ROW_ICON
 import com.machiav3lli.fdroid.ROW_LABEL
 import com.machiav3lli.fdroid.ROW_LICENSES
 import com.machiav3lli.fdroid.ROW_METADATA_ICON
 import com.machiav3lli.fdroid.ROW_PACKAGE_NAME
 import com.machiav3lli.fdroid.ROW_REPOSITORY_ID
+import com.machiav3lli.fdroid.ROW_SELECTED_SIGNATURES
+import com.machiav3lli.fdroid.ROW_SUMMARY
 import com.machiav3lli.fdroid.ROW_UPDATED
+import com.machiav3lli.fdroid.ROW_VERSION_CODE
 import com.machiav3lli.fdroid.TABLE_PRODUCT
 import com.machiav3lli.fdroid.TABLE_PRODUCT_TEMP
 import com.machiav3lli.fdroid.data.content.Preferences
@@ -72,6 +79,21 @@ open class Product(
     var changelog: String = ""
     var whatsNew: String = ""
 
+    @ColumnInfo(defaultValue = "")
+    var displayVersion: String = ""
+
+    @ColumnInfo(defaultValue = "0")
+    var versionCode: Long = 0L
+
+    @ColumnInfo(defaultValue = "0")
+    var compatible: Boolean = false
+
+    @ColumnInfo(defaultValue = "")
+    var selectedSignatures: String = ""
+
+    @ColumnInfo(defaultValue = "")
+    var authorName: String = ""
+
     constructor(
         repositoryId: Long,
         packageName: String,
@@ -96,6 +118,11 @@ open class Product(
         translation: String = "",
         changelog: String = "",
         whatsNew: String = "",
+        displayVersion: String = "",
+        versionCode: Long = 0L,
+        compatible: Boolean = false,
+        selectedSignatures: String = "",
+        authorName: String = "",
     ) : this(repositoryId, packageName) {
         this.label = label
         this.summary = summary
@@ -118,6 +145,11 @@ open class Product(
         this.translation = translation
         this.changelog = changelog
         this.whatsNew = whatsNew
+        this.displayVersion = displayVersion
+        this.versionCode = versionCode
+        this.compatible = compatible
+        this.selectedSignatures = selectedSignatures
+        this.authorName = authorName
     }
 
     fun toJSON() = Json.encodeToString(this)
@@ -153,6 +185,11 @@ class ProductTemp(
     tracker: String = "",
     changelog: String = "",
     whatsNew: String = "",
+    displayVersion: String = "",
+    versionCode: Long = 0L,
+    compatible: Boolean = false,
+    selectedSignatures: String = "",
+    authorName: String = "",
 ) : Product(
     repositoryId = repositoryId,
     packageName = packageName,
@@ -176,7 +213,12 @@ class ProductTemp(
     translation = translation,
     tracker = tracker,
     changelog = changelog,
-    whatsNew = whatsNew
+    whatsNew = whatsNew,
+    displayVersion = displayVersion,
+    versionCode = versionCode,
+    compatible = compatible,
+    selectedSignatures = selectedSignatures,
+    authorName = authorName,
 )
 
 fun Product.asProductTemp(): ProductTemp = ProductTemp(
@@ -202,8 +244,52 @@ fun Product.asProductTemp(): ProductTemp = ProductTemp(
     translation = translation,
     tracker = tracker,
     changelog = changelog,
-    whatsNew = whatsNew
+    whatsNew = whatsNew,
+    displayVersion = displayVersion,
+    versionCode = versionCode,
+    compatible = compatible,
+    selectedSignatures = selectedSignatures,
+    authorName = authorName,
 )
+
+data class ProductListItem(
+    @ColumnInfo(name = ROW_REPOSITORY_ID) val repositoryId: Long,
+    @ColumnInfo(name = ROW_PACKAGE_NAME) val packageName: String,
+    @ColumnInfo(name = ROW_LABEL) val label: String,
+    @ColumnInfo(name = ROW_SUMMARY) val summary: String,
+    @ColumnInfo(name = ROW_ICON) val icon: String,
+    @ColumnInfo(name = ROW_METADATA_ICON) val metadataIcon: String,
+    @ColumnInfo(name = ROW_AUTHOR_NAME) val authorName: String,
+    @ColumnInfo(name = ROW_CATEGORIES) val categories: List<String>,
+    @ColumnInfo(name = ROW_ADDED) val added: Long,
+    @ColumnInfo(name = ROW_DISPLAY_VERSION) val displayVersion: String,
+    @ColumnInfo(name = ROW_VERSION_CODE) val versionCode: Long,
+    @ColumnInfo(name = ROW_COMPATIBLE) val compatible: Boolean,
+    @ColumnInfo(name = ROW_SELECTED_SIGNATURES) val selectedSignatures: String,
+    @ColumnInfo(defaultValue = "0") val matchRank: Int = 0,
+) {
+    fun toItem(installed: Installed? = null): ProductItem {
+        val signatures = selectedSignatures.split(',').filter { it.isNotEmpty() }
+        return ProductItem(
+            repositoryId = repositoryId,
+            packageName = packageName,
+            name = label,
+            developer = authorName,
+            summary = summary,
+            icon = icon,
+            metadataIcon = metadataIcon,
+            version = displayVersion,
+            installedVersion = installed?.version ?: "",
+            compatible = compatible,
+            canUpdate = installed != null && compatible && versionCode > installed.versionCode &&
+                    (Preferences[Preferences.Key.DisableSignatureCheck] ||
+                            signatures.any { it in installed.signatures }),
+            launchable = !installed?.launcherActivities.isNullOrEmpty(),
+            categories = categories.toPersistentSet(),
+            matchRank = matchRank,
+        )
+    }
+}
 
 data class Licenses(
     val licenses: List<String>,

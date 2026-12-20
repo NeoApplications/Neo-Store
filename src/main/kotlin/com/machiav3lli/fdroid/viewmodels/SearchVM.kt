@@ -8,17 +8,17 @@ import com.machiav3lli.fdroid.data.database.entity.Installed
 import com.machiav3lli.fdroid.data.entity.ProductItem
 import com.machiav3lli.fdroid.data.entity.Request
 import com.machiav3lli.fdroid.data.entity.Source
-import com.machiav3lli.fdroid.data.repository.ExtrasRepository
 import com.machiav3lli.fdroid.data.repository.InstalledRepository
 import com.machiav3lli.fdroid.data.repository.ProductsRepository
-import com.machiav3lli.fdroid.utils.matchSearchQuery
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
@@ -31,7 +31,6 @@ import kotlinx.coroutines.launch
 )
 class SearchVM(
     private val productsRepo: ProductsRepository,
-    extrasRepo: ExtrasRepository,
     installedRepo: InstalledRepository,
 ) : ViewModel() {
     private val _searchInput = MutableStateFlow(SearchInput())
@@ -46,16 +45,14 @@ class SearchVM(
     private val productsSource = combine(
         _searchInput.debounce { 300 },
         installed,
-        extrasRepo.getAll().distinctUntilChanged(),
-    ) { input, _, _ ->
-        productsRepo.getProducts(
-            when (input.source) {
-                Source.SEARCH_INSTALLED -> Request.SearchInstalled
-                Source.SEARCH_NEW       -> Request.SearchNew
-                Source.SEARCH_FAVORITES -> Request.SearchFavorites
-                else                    -> Request.Search
-            }
-        )
+    ) { input, _ ->
+        val request = when (input.source) {
+            Source.SEARCH_INSTALLED -> Request.SearchInstalled
+            Source.SEARCH_NEW       -> Request.SearchNew
+            Source.SEARCH_FAVORITES -> Request.SearchFavorites
+            else                    -> Request.Search
+        }
+        productsRepo.getProducts(request.copy(searchQuery = input.query))
     }
         .flatMapLatest { it }
         .distinctUntilChanged()
@@ -66,8 +63,7 @@ class SearchVM(
         productsSource,
     ) { input, installedMap, products ->
         val filtered = products
-            .matchSearchQuery(input.query)
-            .map { it.toItem(installedMap[it.product.packageName]) }
+            .map { it.toItem(installedMap[it.packageName]) }
 
         SearchPageState(
             isInitialized = true,
@@ -77,7 +73,7 @@ class SearchVM(
             installedMap = installedMap,
             filteredProducts = filtered,
         )
-    }.stateIn(
+    }.flowOn(Dispatchers.Default).stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
         initialValue = SearchPageState()

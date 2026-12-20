@@ -45,6 +45,9 @@ interface CategoryTempDao : BaseDao<CategoryTemp> {
     @Query("SELECT * FROM $TABLE_CATEGORY_TEMP")
     fun getAll(): Array<CategoryTemp>
 
+    @Query("SELECT * FROM $TABLE_CATEGORY_TEMP LIMIT :limit OFFSET :offset")
+    suspend fun getBatch(limit: Int, offset: Int): List<CategoryTemp>
+
     @Query("DELETE FROM $TABLE_CATEGORY_TEMP")
     suspend fun emptyTable()
 }

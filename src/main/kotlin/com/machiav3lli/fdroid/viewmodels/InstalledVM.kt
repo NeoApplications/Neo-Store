@@ -54,8 +54,7 @@ class InstalledVM(
     private val installedProducts = combine(
         installed,
         sortFilter,
-        extrasRepo.getAll(),
-    ) { _, _, _ ->
+    ) { _, _ ->
         productsRepo.getProducts(Request.Installed)
     }
         .flatMapLatest { it }
@@ -73,7 +72,7 @@ class InstalledVM(
         InstalledPageState(
             installedMap = installed,
             installedProducts = products.map {
-                it.toItem(installed[it.product.packageName])
+                it.toItem(installed[it.packageName])
             },
             sortFilter = sortFilter
         )

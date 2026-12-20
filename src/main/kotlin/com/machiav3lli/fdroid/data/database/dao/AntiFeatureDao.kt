@@ -47,6 +47,9 @@ interface AntiFeatureTempDao : BaseDao<AntiFeatureTemp> {
     @Query("SELECT * FROM $TABLE_ANTIFEATURE_TEMP")
     fun getAll(): Array<AntiFeatureTemp>
 
+    @Query("SELECT * FROM $TABLE_ANTIFEATURE_TEMP LIMIT :limit OFFSET :offset")
+    suspend fun getBatch(limit: Int, offset: Int): List<AntiFeatureTemp>
+
     @Query("DELETE FROM $TABLE_ANTIFEATURE_TEMP")
     suspend fun emptyTable()
 }

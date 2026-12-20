@@ -32,8 +32,7 @@ class LatestVM(
     private val newProducts = combine(
         sortFilter,
         installed,
-        extrasRepo.getAll().distinctUntilChanged(),
-    ) { _, _, _ ->
+    ) { _, _ ->
         productsRepo.getProducts(Request.New)
     }
         .flatMapLatest { it }
@@ -42,8 +41,7 @@ class LatestVM(
     private val updatedProducts = combine(
         sortFilter,
         installed,
-        extrasRepo.getAll().distinctUntilChanged(),
-    ) { _, _, _ ->
+    ) { _, _ ->
         productsRepo.getProducts(Request.Updated)
     }
         .flatMapLatest { it }
@@ -59,10 +57,10 @@ class LatestVM(
             sortFilter = sortFilter,
             installedMap = installed,
             updatedProducts = updated.map {
-                it.toItem(installed[it.product.packageName])
+                it.toItem(installed[it.packageName])
             },
             newProducts = new.map {
-                it.toItem(installed[it.product.packageName])
+                it.toItem(installed[it.packageName])
             },
         )
     }.stateIn(

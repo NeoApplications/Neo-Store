@@ -125,7 +125,7 @@ import java.io.File
         DownloadStats::class,
         DownloadStatsFileMetadata::class,
     ],
-    version = 1304,
+    version = 1305,
     exportSchema = true,
     views = [
         PackageSum::class,
@@ -338,6 +338,11 @@ import java.io.File
         AutoMigration(
             from = 1302,
             to = 1304,
+        ),
+        AutoMigration(
+            from = 1304,
+            to = 1305,
+            spec = DatabaseX.Companion.AutoMigration1304to1305::class,
         ),
     ]
 )
@@ -568,6 +573,50 @@ abstract class DatabaseX : RoomDatabase() {
             }
         }
 
+        class AutoMigration1304to1305 : AutoMigrationSpec {
+            override fun onPostMigrate(db: SupportSQLiteDatabase) {
+                super.onPostMigrate(db)
+                db.execSQL(
+                    """
+                    UPDATE product_v2 SET
+                        authorName = COALESCE(CAST(json_extract(CAST(author AS TEXT), '$.name') AS TEXT), ''),
+                        displayVersion = COALESCE(
+                            (SELECT version FROM release
+                             WHERE release.packageName = product_v2.packageName
+                               AND release.repositoryId = product_v2.repositoryId
+                               AND release.selected = 1
+                             ORDER BY release.versionCode DESC LIMIT 1),
+                            (SELECT version FROM release
+                             WHERE release.packageName = product_v2.packageName
+                               AND release.repositoryId = product_v2.repositoryId
+                             ORDER BY release.versionCode DESC LIMIT 1),
+                            ''),
+                        versionCode = COALESCE(
+                            (SELECT versionCode FROM release
+                             WHERE release.packageName = product_v2.packageName
+                               AND release.repositoryId = product_v2.repositoryId
+                               AND release.selected = 1
+                               AND release.isCompatible = 1
+                             ORDER BY release.versionCode DESC LIMIT 1),
+                            0),
+                        compatible = EXISTS(
+                            SELECT 1 FROM release
+                            WHERE release.packageName = product_v2.packageName
+                              AND release.repositoryId = product_v2.repositoryId
+                              AND release.selected = 1
+                              AND release.isCompatible = 1),
+                        selectedSignatures = COALESCE(
+                            (SELECT group_concat(DISTINCT signature) FROM release
+                             WHERE release.packageName = product_v2.packageName
+                               AND release.repositoryId = product_v2.repositoryId
+                               AND release.selected = 1
+                               AND signature != ''),
+                            '')
+                    """.trimIndent()
+                )
+            }
+        }
+
         class ProductsCleanup : AutoMigrationSpec {
             override fun onPostMigrate(db: SupportSQLiteDatabase) {
                 super.onPostMigrate(db)
@@ -704,11 +753,42 @@ abstract class DatabaseX : RoomDatabase() {
                 getRepoCategoryDao().deleteByRepoId(repository.id)
                 getAntiFeatureDao().deleteByRepoId(repository.id)
                 getReleaseDao().deleteById(repository.id)
-                getProductDao().insert(*(getProductTempDao().getAll()))
-                getCategoryDao().insert(*(getCategoryTempDao().getAll()))
-                getRepoCategoryDao().insert(*(getRepoCategoryTempDao().getAll()))
-                getAntiFeatureDao().insert(*(getAntiFeatureTempDao().getAll()))
-                getReleaseDao().insert(*(getReleaseTempDao().getAll()))
+                val batchSize = 200
+                var offset = 0
+                while (true) {
+                    val batch = getProductTempDao().getBatch(batchSize, offset)
+                    if (batch.isEmpty()) break
+                    getProductDao().insert(*batch.toTypedArray())
+                    offset += batch.size
+                }
+                offset = 0
+                while (true) {
+                    val batch = getCategoryTempDao().getBatch(batchSize, offset)
+                    if (batch.isEmpty()) break
+                    getCategoryDao().insert(*batch.toTypedArray())
+                    offset += batch.size
+                }
+                offset = 0
+                while (true) {
+                    val batch = getRepoCategoryTempDao().getBatch(batchSize, offset)
+                    if (batch.isEmpty()) break
+                    getRepoCategoryDao().insert(*batch.toTypedArray())
+                    offset += batch.size
+                }
+                offset = 0
+                while (true) {
+                    val batch = getAntiFeatureTempDao().getBatch(batchSize, offset)
+                    if (batch.isEmpty()) break
+                    getAntiFeatureDao().insert(*batch.toTypedArray())
+                    offset += batch.size
+                }
+                offset = 0
+                while (true) {
+                    val batch = getReleaseTempDao().getBatch(batchSize, offset)
+                    if (batch.isEmpty()) break
+                    getReleaseDao().insert(*batch.toTypedArray())
+                    offset += batch.size
+                }
                 getRepositoryDao().put(repository)
             }
             getProductTempDao().emptyTable()

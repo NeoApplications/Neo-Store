@@ -6,6 +6,7 @@ import com.machiav3lli.fdroid.data.database.dao.ProductDao
 import com.machiav3lli.fdroid.data.database.dao.RepoCategoryDao
 import com.machiav3lli.fdroid.data.database.entity.CategoryDetails
 import com.machiav3lli.fdroid.data.database.entity.EmbeddedProduct
+import com.machiav3lli.fdroid.data.database.entity.ProductListItem
 import com.machiav3lli.fdroid.data.database.entity.Licenses
 import com.machiav3lli.fdroid.data.database.entity.PackageSum
 import com.machiav3lli.fdroid.data.database.entity.Product
@@ -30,16 +31,16 @@ class ProductsRepository(
 
     fun getDownloadStatsNotEmpty(): Flow<Boolean> = downloadStatsDao.isNotEmpty()
 
-    fun getProducts(req: Request): Flow<List<EmbeddedProduct>> = productsDao.queryFlowList(req)
+    fun getProducts(req: Request): Flow<List<ProductListItem>> = productsDao.queryListFlow(req)
 
     fun getProduct(packageName: String): Flow<List<EmbeddedProduct>> =
         productsDao.getFlow(packageName)
 
-    fun getProductsOfRepo(repoId: Long): Flow<List<EmbeddedProduct>> =
-        productsDao.productsForRepositoryFlow(repoId)
+    fun getProductsOfRepo(repoId: Long): Flow<List<ProductListItem>> =
+        productsDao.productsListForRepositoryFlow(repoId)
 
-    fun getSpecificProducts(pkgs: Set<String>): Flow<List<EmbeddedProduct>> =
-        productsDao.queryFlowOfPackages(pkgs)
+    fun getSpecificProducts(pkgs: Set<String>): Flow<List<ProductListItem>> =
+        productsDao.queryListFlowOfPackages(pkgs)
 
     fun getRecentTopApps(client: String, numMonths: Int = 3): Flow<List<PackageSum>> =
         downloadStatsDao.getFlowRecentTopApps(
@@ -51,8 +52,8 @@ class ProductsRepository(
     fun getAllTimeTopApps(): Flow<List<PackageSum>> =
         downloadStatsDao.getFlowRecentTopApps(getIsoDateOfMonthsAgo(100).isoDateToInt(), 50)
 
-    fun getAuthorList(author: String): Flow<List<EmbeddedProduct>> =
-        productsDao.getAuthorPackagesFlow(author)
+    fun getAuthorList(author: String): Flow<List<ProductListItem>> =
+        productsDao.getAuthorListFlow(author)
 
     fun getAllLicenses(): Flow<List<Licenses>> = productsDao.getAllLicensesFlow()
 

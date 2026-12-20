@@ -2,7 +2,6 @@ package com.machiav3lli.fdroid.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.machiav3lli.fdroid.data.database.entity.EmbeddedProduct
 import com.machiav3lli.fdroid.data.database.entity.Repository
 import com.machiav3lli.fdroid.data.entity.ProductItem
 import com.machiav3lli.fdroid.data.repository.RepositoriesRepository
@@ -33,7 +32,7 @@ class RepoPageVM(
 
     private val products = repoId
         .flatMapLatest { reposRepo.getProducts(it) }
-        .mapLatest { it.map(EmbeddedProduct::toItem) }
+        .mapLatest { it.map { product -> product.toItem() } }
 
     val repoPageState: StateFlow<RepoPageState> = combine(
         repo,

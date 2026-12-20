@@ -242,6 +242,7 @@ data class Request(
     val maxMinSDK: Int = 0,
     val minTargetSDK: Int = 0,
     val maxTargetSDK: Int = 0,
+    val searchQuery: String = "",
 ) {
     companion object {
         val ALL: Request
