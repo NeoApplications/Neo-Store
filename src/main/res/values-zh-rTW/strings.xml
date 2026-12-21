@@ -287,7 +287,7 @@
     <string name="permission_granted">已允許</string>
     <string name="permission_not_granted">未允許</string>
     <string name="vulnerabilities_installed_apps">這些已安裝的應用程序存在已知漏洞！</string>
-    <string name="vulnerabilities">漏洞。</string>
+    <string name="vulnerabilities">漏洞</string>
     <string name="app_installed">已安裝</string>
     <string name="no_vulnerabilities_installed_apps">沒有已安裝的應用程序存在已知漏洞。</string>
     <string name="tools">工具</string>
@@ -323,7 +323,7 @@
     <string name="downloads">下載</string>
     <string name="clear_text">明文</string>
     <string name="previous">上一頁</string>
-    <string name="next">下一页</string>
+    <string name="next">下一頁</string>
     <string name="error">錯誤</string>
     <string name="canceled">已取消</string>
     <string name="finished">已完成</string>
@@ -414,4 +414,26 @@
     <plurals name="privacy_points_FORMAT">
         <item quantity="other">(-%d私隱點數)</item>
     </plurals>
+    <string name="keep_android_open">保持 Android 開放</string>
+    <string name="keep_android_open_notice">Android 之開放以及 F-Droid 正被 Google 顛覆，亟需眾人合力平反。請出手襄助：https://keepandroidopen.org/</string>
+    <string name="disabled_mirrors">已停用鏡像</string>
+    <plurals name="disabled_mirrors_FORMAT">
+        <item quantity="other">%d 個鏡像已停用。</item>
+    </plurals>
+    <string name="initial_sync_repositories">您想要同步預製儲存庫嗎（官方 F-Droid 儲存庫、IzzyOnDroid &amp; Guardian Project）？</string>
+    <string name="index_v2">開啟 Index-V2</string>
+    <string name="index_v2_summary">開啟請求 Index-V2 最為主目錄。仍是實驗性功能，有好有壞。</string>
+    <string name="action_start">開始吧！</string>
+    <string name="max_idle_connections_description">最大可保留的跨地址閒置連線數。</string>
+    <string name="mirror_rotation">鏡像</string>
+    <string name="notify_channel_debug">除錯中</string>
+    <string name="repo_index_timestamp">目錄的時間戳</string>
+    <string name="rb_badge">可重複性構建徽章</string>
+    <string name="rb_provider">可重複性構建記錄提供者</string>
+    <string name="rb_none">無提供者</string>
+    <string name="rb_izzyondroid">IzzyOnDroid</string>
+    <string name="rb_bg443">bg443</string>
+    <string name="rb_obfusk">Obfusk</string>
+    <string name="syncing_repositories_FORMAT">正在同步 %d 個儲存庫</string>
+    <string name="disable_permissions_check">關閉權限檢查</string>
 </resources>
