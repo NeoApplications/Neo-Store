@@ -40,13 +40,13 @@
     <string name="incompatible_versions_summary">Mit dem Gerät inkompatible Anwendungsversionen anzeigen.</string>
     <string name="install_types">Installationstypen</string>
     <string name="install">Installieren</string>
-    <string name="integrity_check_error_DESC">Die Intaktheit konnte nicht überprüft werden.</string>
+    <string name="integrity_check_error_DESC">Die Integrität konnte nicht überprüft werden.</string>
     <string name="invalid_metadata_error_DESC">Ungültige Metadaten.</string>
     <string name="invalid_signature_error_DESC">Ungültige Signatur.</string>
     <string name="launch">Öffnen</string>
     <string name="light">Hell</string>
     <string name="list_animation_description">Listenanimation auf der Hauptseite anzeigen</string>
-    <string name="new_updates_available">Neue Versionen von Anwendungen verfügbar</string>
+    <string name="new_updates_available">Neue Versionen verfügbar</string>
     <string name="never">Nie</string>
     <string name="network_error_DESC">Netzwerk Fehler.</string>
     <string name="notify_about_updates">Über neue Versionen von Anwendungen benachrichtigen</string>
@@ -144,7 +144,7 @@
     <string name="incompatible_signature_DESC">Diese Version ist mit einem anderen Zertifikat signiert als die bereits installierte Version.
 \nDeinstalliere diese bitte zuerst.</string>
     <string name="delete_repository_DESC">Diese Paketquelle löschen\?</string>
-    <string name="incompatible_older_DESC">Diese Version ist älter als diejenige, die auf Ihrem Gerät installiert ist. Deinstalliere diese zuerst.</string>
+    <string name="incompatible_older_DESC">Diese Version ist älter als diejenige, die auf diesem Gerät installiert ist und muss zuerst deinstalliert werden.</string>
     <string name="incompatible_api_DESC_FORMAT">Deine %1$s (API-Version %2$d) wird nicht unterstützt. %3$s</string>
     <string name="incompatible_api_min_DESC_FORMAT">Die minimale API-Version ist %d.</string>
     <string name="repository_unsigned_DESC">Die unsignierte Anwendungsliste konnte nicht verifiziert werden.
@@ -182,12 +182,12 @@
     <string name="update_all">Alle aktualisieren</string>
     <string name="only_on_wifi_and_battery">Nur mit WLAN und Stromversorgung</string>
     <string name="install_after_sync">Automatisch aktualisieren</string>
-    <string name="install_after_sync_summary">Alle Anwendungen aktualisieren nachdem die Paketquellen geprüft wurden.</string>
+    <string name="install_after_sync_summary">Alle Anwendungen aktualisieren, nachdem die Paketquellen geprüft wurden.</string>
     <string name="prefs_updated_apps">Anzahl der unter „Zuletzt aktualisiert“ angezeigten Anwendungen</string>
     <string name="prefs_new_apps">Anzahl der unter „Neue Anwendungen“ angezeigten Anwendungen</string>
     <string name="new_repository">Neue Paketquelle</string>
     <string name="default_tab">Standard-Registerkarte</string>
-    <string name="installing">Installation</string>
+    <string name="installing">Installiert</string>
     <string name="pending">Ausstehend</string>
     <string name="dialog_refuse">Behalten</string>
     <string name="ignore_battery_optimization_not_supported">Dein Android-Betriebssystem erlaubt kein Abschalten der Akkulaufzeitverbesserungen.</string>
@@ -251,7 +251,7 @@
     <string name="trackers_bug_description">Tracker, die technische Probleme mit der App melden.</string>
     <string name="trackers_location_description">Tracker, die sich auf die Verfolgung Ihres Standorts konzentrieren.</string>
     <string name="source_copyleft">Copyleft</string>
-    <string name="source_copyleft_description">Die App zu verteilen setzt das Verteilen von Änderungen die gemacht wurden voraus.</string>
+    <string name="source_copyleft_description">Die Weitergabe des Programms erfordert die Weitergabe der Änderungen daran.</string>
     <string name="permission_identification_data">Berechtigungen für Zugriff auf Identifikationsdaten</string>
     <string name="trackers">Tracker</string>
     <string name="trackers_identification">Identifikationstracker</string>
@@ -263,13 +263,13 @@
     <string name="trackers_profiling">Profilbildungstracker</string>
     <string name="trackers_location">Standort-Tracker</string>
     <string name="source_proprietary">Proprietär</string>
-    <string name="source_proprietary_description">Der Quellcode einer App ist nicht öffentlich zugänglich.</string>
+    <string name="source_proprietary_description">Der Quellcode dieser Anwendung ist nicht öffentlich zugänglich.</string>
     <string name="source_open">Freie Software</string>
     <string name="source_open_description">Der Quellcode der App kann durchsucht, geändert und geteilt werden.</string>
     <string name="source_copyright">Urheberrecht</string>
     <string name="source_copyright_description">Die App ist auf urheberrechtlich geschützte Inhalte angewiesen oder verbindet sich mit proprietären Netzwerken.</string>
     <string name="source_dependencies">Abhängigkeiten</string>
-    <string name="source_dependencies_description">Die App hat einige Abhängigkeiten, die möglicherweise Ihre Privatsphäre nicht respektieren.</string>
+    <string name="source_dependencies_description">Die App hat einige Abhängigkeiten, die möglicherweise die Privatsphäre nicht respektieren.</string>
     <string name="action_change_permissions">Berechtigungen ändern</string>
     <string name="action_open_tc">TrackerControl öffnen</string>
     <string name="action_install_tc">Installiere TrackerControl</string>
@@ -307,8 +307,8 @@
     <string name="permission_not_present">Auf dem System nicht vorhanden</string>
     <string name="extras_export">Extras exportieren (Favoriten, Updates ignorieren, etc.)</string>
     <string name="file_share_text">Datei aus Neo Store</string>
-    <string name="post_notifications_permission_title">Erlaubnis um Benachrichtigungen zu senden</string>
-    <string name="post_notifications_permission_message">Ab Android 13 benötigen Apps diese Berechtigung, um Benachrichtigungen posten zu können.</string>
+    <string name="post_notifications_permission_title">Berechtigung zum Senden von Benachrichtigungen</string>
+    <string name="post_notifications_permission_message">Ab Android 13 benötigen Apps diese Berechtigung, um Benachrichtigungen senden zu können.</string>
     <string name="vulnerabilities_installed_apps">Diese installierten Apps haben Sicherheitsprobleme!</string>
     <string name="show_categories_bar">Kategorienleiste anzeigen</string>
     <string name="show_categories_bar_description">Zeigt die Kategorienleiste auf der Entdecken-Seite an.</string>
